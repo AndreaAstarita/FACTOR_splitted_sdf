@@ -11,6 +11,8 @@ define(['N/record', 'N/log'], function (record, log) {
         }
 
         var newRecord = context.newRecord;
+        var internalid_bill = newRecord.id;
+        log.debug('internalid_bill', internalid_bill);
         var lineCount = newRecord.getLineCount({ sublistId: 'item' });
 
         for (var i = 0; i < lineCount; i++) {
@@ -42,6 +44,10 @@ define(['N/record', 'N/log'], function (record, log) {
                     customRecord.setValue({
                         fieldId: 'custrecord_xxns_inventory_name',
                         value: item
+                    });
+                    customRecord.setValue({
+                        fieldId: 'custrecord_xxns_parent_transaction',
+                        value: internalid_bill
                     });
                     var internal_id_inventory = customRecord.save();
                     log.debug("internal_id_inventory", internal_id_inventory)

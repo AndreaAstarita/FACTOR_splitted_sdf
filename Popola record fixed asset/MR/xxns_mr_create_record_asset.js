@@ -70,34 +70,39 @@ define(['N/log', 'N/record', 'N/runtime', 'N/search', 'N/task', './SS_MODULE_V4'
                 log.debug("quantity", quantity);
 
                 // Creazione dei record personalizzati in base alla quantità
-                for (var j = 0; j < quantity; j++) {
-                    var customRecord = record.create({
-                        type: 'customrecord_xxns_inventory'
+                if (item) {
+                    for (var j = 0; j < quantity; j++) {
+                        var customRecord = record.create({
+                            type: 'customrecord_xxns_inventory'
+                        });
+
+                        // Aggiungi qui i campi necessari per il tuo record personalizzato
+                        customRecord.setValue({
+                            fieldId: 'custrecord_xxns_inventory_name',
+                            value: item
+                        });
+                        customRecord.setValue({
+                            fieldId: 'custrecord_xxns_asset',
+                            value: internal_id
+                        });
+                        var internal_id_inventory = customRecord.save();
+                        log.debug("internal_id_inventory", internal_id_inventory);
+                    }
+
+                    // Carica il record customrecord_ncfar_asset e imposta il campo custrecord_xxns_asset_generati a true
+                    var assetRecord = record.load({
+                        type: 'customrecord_ncfar_asset',
+                        id: internal_id
                     });
 
-                    // Aggiungi qui i campi necessari per il tuo record personalizzato
-                    customRecord.setValue({
-                        fieldId: 'custrecord_xxns_inventory_name',
-                        value: item
+                    assetRecord.setValue({
+                        fieldId: 'custrecord_xxns_asset_generati',
+                        value: true
                     });
-                    var internal_id_inventory = customRecord.save();
-                    log.debug("internal_id_inventory", internal_id_inventory);
+
+                    var assetRecordId = assetRecord.save();
+                    log.debug("assetRecordId", assetRecordId);
                 }
-
-                // Carica il record customrecord_ncfar_asset e imposta il campo custrecord_xxns_asset_generati a true
-                var assetRecord = record.load({
-                    type: 'customrecord_ncfar_asset',
-                    id: internal_id
-                });
-
-                assetRecord.setValue({
-                    fieldId: 'custrecord_xxns_asset_generati',
-                    value: true
-                });
-
-                var assetRecordId = assetRecord.save();
-                log.debug("assetRecordId", assetRecordId);
-
             } catch (e) {
                 log.debug(e.title, e.message);
             }
