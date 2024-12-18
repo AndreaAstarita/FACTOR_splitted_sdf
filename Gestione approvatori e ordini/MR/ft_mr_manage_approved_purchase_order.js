@@ -69,7 +69,7 @@ define(['N/log', 'N/record', 'N/runtime', 'N/search', 'N/task', './SS_MODULE'],
                     isDynamic: true,
                 });
                 rec_purchase.setValue({
-                    fieldId: 'custbodyxxns_ft_next_approver_1',
+                    fieldId: 'custbodyxxns_approvatore_1',
                     value: null
                 })
                 // rec_purchase.setValue({

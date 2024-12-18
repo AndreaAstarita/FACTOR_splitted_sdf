@@ -86,6 +86,7 @@ define(['N/log', 'N/record', 'N/runtime', 'N/search', 'N/task', './SS_MODULE'],
                     var custrecord_sas_history_approver_array = custrecord_sas_history_approver.split(',')
                     log.debug("custrecord_sas_history_approver_array", custrecord_sas_history_approver_array)
                     var custbodyxxns_ft_next_approver_1 = custrecord_sas_history_approver_array[0]
+                    log.debug("custbodyxxns_ft_next_approver_1", custbodyxxns_ft_next_approver_1)
                     // var custbodyxxns_ft_next_approver_2 = custrecord_sas_history_approver_array[1]
                     // var custbodyxxns_ft_next_approver_3 = custrecord_sas_history_approver_array[2]
                     // var custbodyxxns_ft_next_approver_4 = custrecord_sas_history_approver_array[3]
