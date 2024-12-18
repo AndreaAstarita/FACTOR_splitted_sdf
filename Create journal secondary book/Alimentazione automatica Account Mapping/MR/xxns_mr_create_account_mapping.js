@@ -135,9 +135,9 @@ define(['N/log', 'N/task', 'N/record', 'N/runtime', 'N/search', './SS_MODULE_V4'
                 });
                 log.debug("Ho creato l'account Mapping: ", idAccountMapping)
                 var type_item_account = [
-                    "OthCurrAsset",
-                    "FixedAsset",
-                    "OthAsset",
+                    // "OthCurrAsset",
+                    // "FixedAsset",
+                    // "OthAsset",
                     "Income",
                     "OthIncome",
                     "Expense",

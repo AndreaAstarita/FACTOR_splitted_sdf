@@ -87,9 +87,9 @@ define(['N/log', 'N/task', 'N/record', 'N/runtime', 'N/search', './SS_MODULE_V4'
                 var account = JSON.parse(mapContext.value);
                 // log.debug("account", account);
                 var type_item_account_mapping = {
-                    "OthCurrAsset": "ASSET",
-                    "FixedAsset": "ASSET",
-                    "OthAsset": "ASSET",
+                    // "OthCurrAsset": "ASSET",
+                    // "FixedAsset": "ASSET",
+                    // "OthAsset": "ASSET",
                     "Income": "INCOME",
                     "OthIncome": "INCOME",
                     "Expense": "EXPENSE",
