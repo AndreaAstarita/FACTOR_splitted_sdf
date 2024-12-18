@@ -92,7 +92,7 @@ define(['N/log', 'N/task', 'N/record', 'N/runtime', 'N/search', './SS_MODULE_V4'
                     isDynamic: true
                 });
 
-                var date_string = '2023-01-02'
+                var date_string = '2024-01-01'
                 var date = new Date(date_string);
                 // log.debug("date", date)
 
