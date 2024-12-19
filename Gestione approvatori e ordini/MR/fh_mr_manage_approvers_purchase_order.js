@@ -27,7 +27,7 @@ define(['N/log', 'N/record', 'N/runtime', 'N/search', 'N/task', './SS_MODULE'],
 
             // carico ss di rec
             var savedSearchpurchase = search.load({
-                id: 'customsearch_ft_approval_history',
+                id: 'customsearch_fh_approval_history',
             })
 
             //count records di rec
@@ -36,7 +36,7 @@ define(['N/log', 'N/record', 'N/runtime', 'N/search', 'N/task', './SS_MODULE'],
             if (searchResultCount == 0) {
                 log.debug("Non ci sono ordini da aggionare")
             }
-            var arrpurchase = ss_module.ssResults('customsearch_ft_approval_history', []);
+            var arrpurchase = ss_module.ssResults('customsearch_fh_approval_history', []);
             return arrpurchase;
         }
 
@@ -185,8 +185,8 @@ define(['N/log', 'N/record', 'N/runtime', 'N/search', 'N/task', './SS_MODULE'],
 
             var mrTask = task.create({
                 taskType: task.TaskType.MAP_REDUCE,
-                scriptId: "customscript_ft_manage_appr_purch_order",
-                deploymentId: "customdeploy_ft_manage_appr_purch_order"
+                scriptId: "customscript_fh_manage_appr_purch_order",
+                deploymentId: "customdeploy_fh_manage_appr_purch_order"
             });
 
             var mrTaskId = mrTask.submit();
