@@ -179,6 +179,8 @@ define(['N/log', 'N/task', 'N/record', 'N/runtime', 'N/search', './SS_MODULE_DWH
                                 value: testata[z].value
                             });
                         }
+                        // log.debug("testata[z].label", testata[z].label)
+                        // log.debug("testata[z].value", testata[z].value)
                     }
                 } catch (e) { log.debug(e.title, e.message) }
                 try {
@@ -188,13 +190,13 @@ define(['N/log', 'N/task', 'N/record', 'N/runtime', 'N/search', './SS_MODULE_DWH
                         });
                         for (var xy = 0; xy < lineeinclude[0].length; xy++) {
                             if (lineeinclude[x][xy].label === 'amount') {
-                                var amount = parseFloat(lineeinclude[x][6].value);
+                                var amount = parseFloat(lineeinclude[x][5].value);
                                 var exchangerate = rec_journal_secondary.getValue("exchangerate")
                                 // log.debug("exchangerate", exchangerate)
                                 var id_account_primary = lineeinclude[x][2].value;
-                                var currency = lineeinclude[x][9].text;
+                                var currency = lineeinclude[x][7].text;
                                 // log.debug("currency", currency)
-                                var base_currency = lineeinclude[x][10].value;
+                                var base_currency = lineeinclude[x][8].value;
                                 // log.debug("base_currency", base_currency)
                                 // log.debug("parseFloat(amount)", parseFloat(amount))
                                 if (currency === base_currency) {
@@ -270,13 +272,13 @@ define(['N/log', 'N/task', 'N/record', 'N/runtime', 'N/search', './SS_MODULE_DWH
                         });
                         for (var xy = 0; xy < lineeinclude[0].length; xy++) {
                             if (lineeinclude[x][xy].label === 'amount') {
-                                var amount = parseFloat(lineeinclude[x][6].value);
+                                var amount = parseFloat(lineeinclude[x][5].value);
                                 var id_account_primary = lineeinclude[x][2].value;
                                 var exchangerate = rec_journal_secondary.getValue("exchangerate")
                                 // log.debug("exchangerate", exchangerate)
-                                var currency = lineeinclude[x][9].text;
+                                var currency = lineeinclude[x][7].text;
                                 // log.debug("currency", currency)
-                                var base_currency = lineeinclude[x][10].value;
+                                var base_currency = lineeinclude[x][8].value;
                                 // log.debug("base_currency", base_currency)
                                 var destinationSearchObj = search.create({
                                     type: "account",
