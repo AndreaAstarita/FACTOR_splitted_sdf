@@ -194,7 +194,7 @@ define(['N/log', 'N/task', 'N/record', 'N/runtime', 'N/search', './SS_MODULE_DWH
             });
             rec_journal_secondary.setValue({
                 fieldId: 'memo',
-                value: "Giroconto per variazione conto consolidato"
+                value: "Giroconto per variazione conto secondary"
             });
             try {
                 // ciclo le testate e setto i campi di testata
