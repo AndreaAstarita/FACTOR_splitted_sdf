@@ -79,13 +79,21 @@ define(['N/log', 'N/record', 'N/runtime', 'N/search', 'N/task', './SS_MODULE_V4'
                 });
 
                 var searchResult = customrecord_xxns_inventorySearchObj.run().getRange({ start: 0, end: 1 });
-                var maxXXNSID = searchResult[0].getValue({ name: "custrecord_xxns_id", summary: "MAX" });
+                var maxXXNSID = searchResult.length > 0 ? parseInt(searchResult[0].getValue({ name: "custrecord_xxns_id", summary: "MAX" })) : 0;
+
+                // Gestisci il caso in cui maxXXNSID sia null o undefined
+                if (isNaN(maxXXNSID)) {
+                    maxXXNSID = 0;
+                }
+
+                // Incrementa il valore di maxXXNSID
+                maxXXNSID += 1;
 
                 var rec = JSON.parse(mapContext.value);
                 var internal_id = rec[0].value[0].value;
                 log.debug("internal_id", internal_id);
 
-                // Carica il record con il massimo XXNS ID
+                // Carica il record con il massimo XXNS ID incrementato
                 var recordObj = record.load({
                     type: 'customrecord_xxns_inventory',
                     id: internal_id
@@ -103,6 +111,7 @@ define(['N/log', 'N/record', 'N/runtime', 'N/search', 'N/task', './SS_MODULE_V4'
                 log.debug(e.title, e.message);
             }
         };
+
 
 
         /**
